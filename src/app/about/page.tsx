@@ -1,0 +1,8 @@
+import { Breadcrumbs } from "@/components/json-ld";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata("About Knowtly", "Knowtly is building an agentic reputation management platform for local businesses, with AI agents that do the work and owner approval built in.", "/about");
+
+export default function AboutPage() {
+  return <><Breadcrumbs items={[{ name: "Home", path: "/" }, { name: "About", path: "/about" }]} /><section className="page-hero shell"><p className="eyebrow">About Knowtly</p><h1>Practical help for the local reputation work that never stops.</h1><p>Knowtly is building the agentic reputation management platform for local businesses. That means AI agents do the repeat work, not just alert you, and the owner approves what happens next.</p></section><section className="section shell content-grid"><aside><h2>Why it exists.</h2></aside><div><p>Local businesses earn trust one completed job, one response, and one accurate listing at a time. The work matters, but it often competes with the actual workday.</p><p>Knowtly is being built to handle the repeatable parts, present clear next steps, and leave the final decision with the business.</p></div></section><section className="section shell content-grid"><aside><h2>How the team works.</h2></aside><div><p>The Knowtly team listens closely to local businesses, turns recurring reputation work into practical systems, and keeps early access focused on useful results rather than noise.</p><p>Contact the team at <a className="text-link" href="mailto:contact@knowtly.app">contact@knowtly.app</a>.</p></div></section></>;
+}

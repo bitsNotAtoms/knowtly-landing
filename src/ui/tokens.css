@@ -1,0 +1,17 @@
+:root {
+  --canvas: #f3f5f8;
+  --surface: #ffffff;
+  --surface-subtle: #e8edf5;
+  --ink: #12151b;
+  --muted: #5c6470;
+  --border: #cfd6e0;
+  --accent: #3157e8;
+  --accent-strong: #2142c5;
+  --accent-soft: #dfe6ff;
+  --focus: #3157e8;
+  --radius-control: 0.35rem;
+  --radius-card: 0.75rem;
+  --radius-pill: 0.35rem;
+  --section-space: clamp(5rem, 10vw, 9rem);
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+}
