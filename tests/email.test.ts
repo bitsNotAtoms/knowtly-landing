@@ -18,7 +18,7 @@ describe("email provider", () => {
     await provider.notifyTeam(lead);
     await provider.confirmSubmitter(lead);
     expect(info).toHaveBeenCalledTimes(2);
-    expect(info.mock.calls[0][1]).toMatchObject({ to: "contact@knowtly.app" });
+    expect(info.mock.calls[0][1]).toMatchObject({ to: "support@knowtly.app" });
     expect(info.mock.calls[1][1]).toMatchObject({ to: "owner@example.com" });
   });
 

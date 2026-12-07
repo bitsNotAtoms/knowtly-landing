@@ -8,8 +8,8 @@ export interface EmailProvider {
   confirmSubmitter(lead: LeadEmail): Promise<void>;
 }
 
-const sender = process.env.RESEND_FROM_EMAIL ?? "Knowtly <contact@knowtly.app>";
-const teamEmail = process.env.CONTACT_NOTIFICATION_EMAIL ?? "contact@knowtly.app";
+const sender = process.env.RESEND_FROM_EMAIL ?? "Knowtly <support@knowtly.app>";
+const teamEmail = process.env.CONTACT_NOTIFICATION_EMAIL ?? "support@knowtly.app";
 
 const label = (type: LeadEmail["type"]) => type.replace("_", " ");
 

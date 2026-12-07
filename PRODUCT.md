@@ -45,7 +45,7 @@ The site explains Knowtly and turns interested owners into leads. The product ap
 
 ## Brand Commitments
 
-- Name: Knowtly. The site is `www.knowtly.app`; the apex domain redirects there. Contact: `contact@knowtly.app`.
+- Name: Knowtly. The site is `www.knowtly.app`; the apex domain redirects there. Contact: `support@knowtly.app`.
 - No personal names anywhere. The voice is "the Knowtly team", and the About page is about the brand, with no founder story.
 - Voice: US English, short sentences, concrete outcomes, plain words. No hype words such as "revolutionize", "supercharge" or "unlock".
 
