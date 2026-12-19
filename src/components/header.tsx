@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandMark } from "./brand-mark";
 import { HeaderCta } from "./header-cta";
 import { industries } from "@/content/industries";
 import { siteConfig } from "@/lib/site";
@@ -7,9 +8,9 @@ export function Header() {
   return (
     <header className="site-header">
       <nav className="shell nav" aria-label="Primary navigation">
-        <Link className="wordmark" href="/" aria-label="Knowtly home"><span className="brand-mark" aria-hidden="true">K</span><span>Knowtly</span></Link>
+        <Link className="wordmark" href="/" aria-label="Knowtly home"><BrandMark /><span>Knowtly</span></Link>
         <div className="nav-links">
-          <Link href="/#features">Features</Link>
+          <Link href="/#features">Agents</Link>
           <Link href="/industries">Industries</Link>
           <Link href="/tools">Free audit</Link>
           <Link href="/pricing">Pricing</Link>
@@ -17,7 +18,7 @@ export function Header() {
         </div>
         <details className="mobile-menu">
           <summary>Menu</summary>
-          <div><Link href="/#features">Features</Link><Link href="/industries">Industries</Link><Link href="/tools">Free audit</Link><Link href="/pricing">Pricing</Link><Link href="/about">About</Link></div>
+          <div><Link href="/#features">Agents</Link><Link href="/industries">Industries</Link><Link href="/tools">Free audit</Link><Link href="/pricing">Pricing</Link><Link href="/about">About</Link></div>
         </details>
         <div className="nav-actions">
           {siteConfig.signupEnabled ? <a className="text-link" href={`${siteConfig.appUrl}/login`}>Log in</a> : null}

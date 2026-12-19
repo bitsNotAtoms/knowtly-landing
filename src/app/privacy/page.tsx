@@ -10,7 +10,7 @@ const sections: LegalSection[] = [
     title: "Who we are",
     body: (
       <>
-        <p>Knowtly is an agentic reputation management platform for local businesses. It is operated by BITSNOTATOMS (trade name &ldquo;Bits Not Atoms&rdquo;), an MSME registered in India under Udyam Registration No. UDYAM-BR-06-0072948. In this policy, &ldquo;Knowtly&rdquo;, &ldquo;we&rdquo; and &ldquo;us&rdquo; mean BITSNOTATOMS.</p>
+        <p>Knowtly is an agentic reputation management and local SEO platform for local businesses. It is operated by BITSNOTATOMS (trade name &ldquo;Bits Not Atoms&rdquo;), an MSME registered in India under Udyam Registration No. UDYAM-BR-06-0072948. In this policy, &ldquo;Knowtly&rdquo;, &ldquo;we&rdquo; and &ldquo;us&rdquo; mean BITSNOTATOMS.</p>
         <p>Registered address: Aashirwad, Property No. 101000571, North Road to Brahmasthan, Mahmadpur, Block Mirzapur Bandwar, Begusarai, Bihar 851129, India.</p>
         <p>Email: <Email />. Parent company website: <a href="https://bitsnotatoms.co">bitsnotatoms.co</a>.</p>
         <p>This policy covers our marketing website at www.knowtly.app and the Knowtly app at app.knowtly.app.</p>
@@ -41,16 +41,16 @@ const sections: LegalSection[] = [
         <h3>Data from platforms you connect</h3>
         <p>When you connect a platform, we receive only what that platform shares for the features you use. We also store the access tokens needed to keep each connection working.</p>
         <ul>
-          <li><strong>Google Business Profile:</strong> your business locations, the reviews left on them, and the replies to those reviews, including replies posted through Knowtly.</li>
+          <li><strong>Google Business Profile:</strong> your business locations, profile details, posts, performance data, the reviews left on them and the replies to those reviews, including replies posted through Knowtly.</li>
           <li><strong>Facebook Pages (through Meta APIs):</strong> Page information, Page ratings and recommendations, and comments.</li>
           <li><strong>WhatsApp Business Platform (through Meta APIs):</strong> your WhatsApp Business account details, business phone number, message templates, and the delivery status of messages Knowtly sends.</li>
-          <li><strong>Yelp:</strong> reviews of your business.</li>
+          <li><strong>Yelp (coming soon, US):</strong> reviews of your business for monitoring and one-tap posting.</li>
         </ul>
         <p>Reviews include the content and the reviewer&rsquo;s name or profile details as the platform shows them.</p>
         <h3>Your customers&rsquo; contact details</h3>
-        <p>Names, email addresses and phone numbers that a business gives us so the Request agent can send review requests, plus the delivery status of those messages and any opt-out requests.</p>
+        <p>Names, email addresses and phone numbers that a business gives us so Remy, your Reviews agent, can send review requests by WhatsApp or email, plus the delivery status of those messages and any opt-out requests.</p>
         <h3>Audit data</h3>
-        <p>The Audit agent collects public information about your business: listings, social profiles, review sentiment, local search rankings across a map grid (geo-grid), website SEO signals, and how AI assistants describe your business. Ranking results can include other businesses that appear in the same searches.</p>
+        <p>Arya, your Audit agent, collects public Google Business Profile and competitor information, and name, address and phone details from Google, your website, Facebook and Yelp to build a ranked fix plan. Milo, your Local SEO agent, tracks weekly Maps rankings across a map grid (geo-grid) and uses profile and performance data for local SEO. Ranking results can include other businesses in the same searches. Website SEO, AI-search and social profile audits are coming soon.</p>
         <h3>Webhook settings</h3>
         <p>If you set up a webhook, we store its URL and the events you chose to send.</p>
         <h3>Usage logs</h3>
@@ -60,7 +60,7 @@ const sections: LegalSection[] = [
         <h3>Cookies</h3>
         <ul>
           <li><strong>App (app.knowtly.app):</strong> essential cookies only, to keep you signed in and protect your account.</li>
-          <li><strong>Marketing site (www.knowtly.app):</strong> a first-party cookie named <code>knowtly_attribution</code>, kept for 30 days, which stores the campaign (UTM) parameters, landing page and referrer from your first visit. On the live site we also use Google Analytics (through Google Tag Manager) and PostHog, which set their own analytics cookies.</li>
+          <li><strong>Marketing site (www.knowtly.app):</strong> a first-party cookie named <code>knowtly_attribution</code>, kept for 30 days, which stores the campaign (UTM) parameters, landing page and referrer from your first visit. A cookie named <code>knowtly_currency</code> remembers your chosen display currency for one year on the marketing site. On the live site we also use Google Analytics (through Google Tag Manager) and PostHog, which set their own analytics cookies.</li>
         </ul>
         <p>You can block or delete cookies in your browser settings. The marketing site still works without them.</p>
       </>
@@ -71,7 +71,7 @@ const sections: LegalSection[] = [
     title: "How we use data",
     body: (
       <ul>
-        <li>To provide the features you use: sending review requests, reading reviews, drafting replies and posting the ones you approve, running audits, and sending webhook events to your systems.</li>
+        <li>To provide the features you use: sending review requests, reading reviews, drafting replies, posting positive replies automatically and negative replies after approval, updating Google profiles and posts after approval, tracking Maps rank, running audits, and sending webhook events to your systems.</li>
         <li>To run your account: sign-in, support, service emails and billing.</li>
         <li>To keep the service secure: preventing abuse, rate limiting, and investigating errors.</li>
         <li>To understand how the service is used, using usage logs, so we can improve it.</li>
@@ -98,7 +98,7 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>Knowtly&rsquo;s use and transfer of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
-        <p>In practice, we use Google Business Profile data only to show your reviews, draft and post the replies you approve, and audit your listings. We do not transfer it to others except to provide these features, comply with the law, or as part of a merger or acquisition. Our staff do not read it unless you ask us to, it is needed for security or to comply with the law, or it has been aggregated and anonymised.</p>
+        <p>In practice, we use Google Business Profile data only to show your reviews, draft replies, post positive replies automatically and negative replies after approval, manage profile details and posts after approval, show performance, and audit your listings. We do not transfer it to others except to provide these features, comply with the law, or as part of a merger or acquisition. Our staff do not read it unless you ask us to, it is needed for security or to comply with the law, or it has been aggregated and anonymised.</p>
       </>
     ),
   },
@@ -117,9 +117,9 @@ const sections: LegalSection[] = [
     title: "AI processing",
     body: (
       <>
-        <p>The Reply agent drafts review replies using third-party AI models, accessed through Vercel AI Gateway. We send the review text and the business details needed to write a relevant reply. Vercel AI Gateway and the model provider it routes the request to process this data under their API terms to generate the draft and return it to us.</p>
-        <p>Every reply is shown to the business for review, and nothing is posted until the business approves it.</p>
-        <p>The Audit agent asks AI assistants about your business, using details such as its name and category, to see how they describe it.</p>
+        <p>Remy drafts review replies using third-party AI models, accessed through Vercel AI Gateway. We send the review text and the business details needed to write a relevant reply. Vercel AI Gateway and the model provider it routes the request to process this data under their API terms to generate the draft and return it to us.</p>
+        <p>Positive replies post automatically in the business&rsquo;s approved voice. Negative public replies and private complaint responses wait for approval. Public replies never share customer details, admit fault or offer refunds, and legal replies never confirm or imply a client relationship.</p>
+        <p>Coming soon: Milo will check whether ChatGPT, Gemini and Perplexity recommend your business, using details such as its name and category. AI-search audits by Arya are also coming soon.</p>
       </>
     ),
   },
@@ -136,14 +136,14 @@ const sections: LegalSection[] = [
           <li><strong>Cloudflare:</strong> DNS, network and security services.</li>
           <li><strong>Google Workspace:</strong> business email and documents.</li>
           <li><strong>Vercel AI Gateway:</strong> access to the AI models that draft review replies.</li>
-          <li><strong>Twilio:</strong> sending SMS review requests.</li>
+          <li><strong>Twilio (coming soon, US):</strong> sending SMS review requests when that feature becomes available.</li>
           <li><strong>Resend:</strong> sending email, including review requests and marketing-site form confirmations.</li>
           <li><strong>Dodo Payments:</strong> payment processing and billing.</li>
           <li><strong>Google Analytics and PostHog:</strong> analytics on the marketing site only.</li>
         </ul>
         <p>We also share data in these cases:</p>
         <ul>
-          <li><strong>Platforms you connect.</strong> Google, Meta and Yelp receive the replies you approve. Meta receives the WhatsApp messages you send through Knowtly.</li>
+          <li><strong>Platforms you connect.</strong> Google and Meta receive positive replies posted automatically and negative replies you approve. Google also receives profile edits and posts you approve. Meta receives the WhatsApp messages you send through Knowtly. Yelp monitoring with one-tap posting in the US is coming soon.</li>
           <li><strong>Your webhooks.</strong> If you set up a webhook, we send the events you chose to the URL you gave us, such as your CRM.</li>
           <li><strong>Legal reasons.</strong> When the law requires it, or to protect the rights and safety of our users or others.</li>
           <li><strong>Business transfers.</strong> If BITSNOTATOMS is part of a merger or acquisition, data may transfer to the new owner, who must continue to protect it under this policy.</li>

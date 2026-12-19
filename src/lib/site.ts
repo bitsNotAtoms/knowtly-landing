@@ -6,12 +6,7 @@ export const siteConfig = {
   isPreview: process.env.VERCEL_ENV !== undefined && process.env.VERCEL_ENV !== "production",
 } as const;
 
-export const sitePositioning = {
-  title: "Knowtly: Agentic Reputation Management for Local Businesses",
-  category: "Agentic reputation management for local businesses",
-  explanation: "AI agents that do the work, not just alert you.",
-  description: "Knowtly is the agentic reputation management platform for local businesses: AI agents that do the work, not just alert you, with owner approval.",
-} as const;
+export { sitePositioning } from "@/content/site";
 
 export function absoluteUrl(path = "/") {
   return new URL(path, siteConfig.siteUrl).toString();

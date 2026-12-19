@@ -4,7 +4,7 @@
 
 Scope: the knowtly.app marketing site (`www.knowtly.app`), which lives in `knowtly/landing`. The product app (`app.knowtly.app`) is the separate `knowtly/app` project and keeps its own product record.
 
-**Shared product facts live in the Milestone 1 spec:** [`knowtly/app/ref/features/milestone-1-local-mvp.md`](../../../app/ref/features/milestone-1-local-mvp.md). That covers the market, core loop, pricing, plans and entitlements, and the non-negotiable rules (no review gating, no incentives, never asking for Yelp reviews, consent, confidentiality guardrails, human approval for negatives). Where this file and the spec disagree, the spec wins; raise the conflict before changing either. This file records only what is specific to the marketing site.
+**This marketing site follows the updated reviews and local SEO brief.** The app and its spec are separate and are not changed by marketing work. Earlier product facts live in the Milestone 1 spec: [`knowtly/app/ref/features/milestone-1-local-mvp.md`](../../../app/ref/features/milestone-1-local-mvp.md). That covers the market, core loop, pricing, plans and entitlements, and the non-negotiable rules (no review gating, no incentives, never asking for Yelp reviews, consent, confidentiality guardrails, human approval for negatives). For the updated marketing agent names, responsibilities and release scope below, the latest user brief takes precedence over the earlier spec. This file records only what is specific to the marketing site.
 
 ## Platform
 
@@ -23,7 +23,7 @@ The site explains Knowtly and turns interested owners into leads. The product ap
 
 ## Positioning
 
-"The agentic reputation management platform for local businesses." "Agentic" is the category Knowtly intends to own, and on this site it is always explained in plain words: AI agents that do the work, not just alert you. The honest contrast is that other tools give owners a dashboard and alerts, while Knowtly's agents do the work and the owner approves. Owners buy outcomes, not jargon, so the term is used sparingly, at most once or twice per page.
+"Agentic reputation management and local SEO for local businesses." "Agentic" is the category Knowtly intends to own, and on this site it is always explained in plain words: AI agents that do the work, not just alert you. The honest contrast is that other tools give owners a dashboard and alerts, while Knowtly's agents do the work and the owner approves. Owners buy outcomes, not jargon, so the term is used sparingly, at most once or twice per page.
 
 ## Operating Context
 
@@ -36,17 +36,19 @@ The site explains Knowtly and turns interested owners into leads. The product ap
 
 ## Capabilities and Constraints
 
-- **Agents on the site:** features are presented as named agents (the Request agent, the Reply agent and the Audit agent). `content/agents.ts` holds what the site says about each one, and it must match the Milestone 1 spec.
+- **Agents on the site:** features are presented as Remy, your Reviews agent; Milo, your Local SEO agent; and Arya, your Audit agent. Pair a name with its job in card headings, agent page titles and the first mention on a page. After introduction, use the name alone. The homepage subhead and Act step use the specified short names; the specified button labels are "See Remy", "See Milo" and "See Arya". `content/agents.ts` holds the release scope. Review requests use WhatsApp or email; US SMS and Yelp monitoring with one-tap posting are coming soon. Weekly Maps tracking belongs to the Local SEO role. Profile edits, posts, negative replies and private complaint responses need owner approval. Positive replies post automatically in the approved voice.
 - **Content files:** all copy lives in `content/`. Prices live only in `content/pricing.ts` and must match the spec.
 - **Price lock:** early customers keep the price they signed up at as features are added. The site does not state future price amounts.
+- **Regional marketing prices:** USD keeps progressive location tiers; INR uses flat per-location monthly and annual prices from `content/pricing.ts`. This is display logic only and never changes app billing. On the homepage and pricing page, the proxy selects static INR variants using URL override, then the visitor's currency cookie, then the Vercel country header (India selects INR; the default is USD). Currency switches update immediately and remember the choice for one year in a marketing-host cookie. Both pages publish USD and India-eligible INR offers with their public canonical URLs.
 - **Pre-launch switch:** while `SIGNUP_ENABLED=false`, nothing may imply the product is live: no "join thousands" lines and no login link. Turning it on sends primary calls to action to the app's signup and shows "Log in".
 - **Free audit:** fulfilled manually within 2 business days for now. It may be automated later at the same URL.
-- **Legal pages and company details:** Privacy and Terms are drafts marked `TODO: legal review`. No entity name, address or registration number has been provided, and none may be invented.
+- **Legal pages and company details:** Privacy and Terms contain the existing entity and policy details. Preserve the existing entity details; do not invent new ones.
 
 ## Brand Commitments
 
 - Name: Knowtly. The site is `www.knowtly.app`; the apex domain redirects there. Contact: `support@knowtly.app`.
-- No personal names anywhere. The voice is "the Knowtly team", and the About page is about the brand, with no founder story.
+- Visual identity: follow `public/assets/Brand-Kit.png` and the supplied `logoX1024.png`. Use self-hosted Inter throughout, primary purple `#7C3AED`, deep purple `#5B3DF6`, lavender `#E9E3FF`, surface `#F6F5FF` and ink `#0F0B1F`. Supporting neutrals are purple-tinted. The original logo is used in the wordmark, favicon and social images.
+- Never publish the founder's personal name. The agent names above are product names. The voice is "the Knowtly team", and the About page is about the brand, with no founder story.
 - Voice: US English, short sentences, concrete outcomes, plain words. No hype words such as "revolutionize", "supercharge" or "unlock".
 
 ## Evidence on Hand
@@ -60,7 +62,7 @@ The site explains Knowtly and turns interested owners into leads. The product ap
 
 1. **Honest before persuasive.** No fake proof, no implying the product is live before it is, and no unverified competitor claims.
 2. **The owner stays in control.** Every description of an agent says what waits for the owner's approval.
-3. **Describe the product exactly as the spec defines it.** No review gating, incentives or Yelp review asks in any copy, and no capability the spec doesn't include.
+3. **Describe the product exactly as the spec defines it.** No review gating, incentives or Yelp review asks in any copy. Keep first-release and coming-soon capabilities distinct and consistent with the updated brief.
 4. **Outcomes over jargon.** Lead with what changes for the business, and explain "agentic" plainly wherever it appears.
 5. **Niche truth, generic product.** Copy speaks each niche's real situations; features stay the same across niches.
 

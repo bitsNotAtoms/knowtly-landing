@@ -6,6 +6,7 @@ import { PrimaryCta } from "@/components/primary-cta";
 import { agents, agentBySlug, type AgentSlug } from "@/content/agents";
 import { pageMetadata } from "@/lib/metadata";
 import { siteConfig } from "@/lib/site";
+import { AgentFeatureText } from "@/components/agent-feature-text";
 
 export const dynamicParams = false;
 
@@ -35,7 +36,7 @@ export default async function AgentPage({ params }: { params: Promise<{ slug: st
     </section>
     <section className="section shell agent-page-features">
       <div className="section-intro"><p className="eyebrow">In the first release</p><h2>Work that keeps moving.</h2></div>
-      <ul className="agent-page-list">{agent.liveFeatures.map((feature) => <li key={feature}>{feature}</li>)}</ul>
+      <ul className="agent-page-list">{agent.liveFeatures.map((feature) => <li key={feature}><AgentFeatureText text={feature} /></li>)}</ul>
     </section>
     <section className="section shell agent-page-features agent-page-coming-soon">
       <div className="section-intro"><p className="eyebrow">Coming soon</p><h2>Next for this agent.</h2></div>

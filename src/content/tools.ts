@@ -4,7 +4,7 @@ export const tools = [
   {
     slug: "reputation-audit",
     name: "Free reputation audit",
-    description: "Request a manual review of your reviews and Maps presence. The Knowtly team sends it within two business days.",
+    description: "Start with the free version of Arya, your Audit agent: a review of your reviews and local SEO. The Knowtly team fulfils it manually within two business days during early access.",
     status: "live",
     category: "Reviews and Maps",
   },

@@ -20,13 +20,15 @@ const sections: LegalSection[] = [
     title: "The service",
     body: (
       <>
-        <p>Knowtly is an agentic reputation management platform for local businesses, available at app.knowtly.app. It includes:</p>
+        <p>Knowtly is an agentic reputation management and local SEO platform for local businesses, in early access. The product app is at app.knowtly.app. The first release includes:</p>
         <ul>
-          <li><strong>Request agent:</strong> sends review requests to your customers by email, SMS or WhatsApp (through the WhatsApp Business Platform), using contact details you provide.</li>
-          <li><strong>Reply agent:</strong> reads reviews from Google Business Profile, Facebook Pages and Yelp, uses AI to draft replies, and posts them once you approve.</li>
-          <li><strong>Audit agent:</strong> audits your listings, social profiles, review sentiment, local search rankings (geo-grid), SEO, and visibility in AI assistants.</li>
-          <li><strong>Webhooks (optional):</strong> send events to your own CRM or other systems.</li>
+          <li><strong>Remy, your Reviews agent:</strong> sends one review request to every customer by WhatsApp or email, plus one reminder. It brings Google and Facebook reviews into one inbox and drafts replies in your voice and the reviewer&rsquo;s language. Positive replies post automatically; negative public replies and private complaint responses wait for approval.</li>
+          <li><strong>Milo, your Local SEO agent:</strong> keeps your Google Business Profile complete, schedules weekly posts with your approval, tracks Maps rank weekly for up to five keywords and shows profile performance. Profile edits and posts go live only after you approve.</li>
+          <li><strong>Arya, your Audit agent:</strong> scores your Google Business Profile against three nearby competitors, checks name, address and phone consistency across Google, your website, Facebook and Yelp, assigns a ranked fix plan and re-audits monthly.</li>
+          <li><strong>Webhooks and Zapier:</strong> start review requests when a job is marked done in your existing software, with CSV upload as a backup.</li>
         </ul>
+        <p>US text message (SMS) requests, US Yelp monitoring with one-tap posting, website review widgets, separate satisfaction surveys, a staff leaderboard, AI recommendation checks, directory updates, website SEO and AI-search audits, social profile audits and weekly competitor summaries are coming soon. We never ask for Yelp reviews.</p>
+        <p>Public replies never share customer details, admit fault or offer refunds. For legal businesses, they never confirm or imply a client relationship.</p>
         <p>We may add, change or remove features. If we remove a feature you rely on, we will tell you in advance where we reasonably can.</p>
       </>
     ),
@@ -50,14 +52,14 @@ const sections: LegalSection[] = [
         <p>Knowtly sends review requests on your behalf, so you must have your customers&rsquo; permission before it contacts them.</p>
         <ul>
           <li>Only upload contact details you collected lawfully, with any consent the law requires for the channel you use.</li>
-          <li>For SMS and WhatsApp, you must have the customer&rsquo;s opt-in consent to receive messages from your business on that channel.</li>
+          <li>For WhatsApp, and for US SMS when it becomes available, you must have the customer&rsquo;s opt-in consent to receive messages from your business on that channel.</li>
           <li>Honour opt-out requests promptly, including those received in reply to Knowtly messages. Do not upload contacts who have opted out.</li>
           <li>Follow the laws on commercial messages that apply where your customers are.</li>
         </ul>
         <h3>Platform rules and review laws</h3>
         <p>You must follow the <a href="https://business.whatsapp.com/policy">WhatsApp Business Messaging Policy</a>, Google&rsquo;s review and content policies, and the US Federal Trade Commission&rsquo;s rules on consumer reviews, along with any similar laws that apply to you. In particular, you must not:</p>
         <ul>
-          <li><strong>Gate reviews:</strong> ask only customers you expect to be happy, or steer unhappy customers away from leaving a public review.</li>
+          <li><strong>Gate reviews:</strong> restrict public review options based on sentiment, or select request recipients based on their expected ratings. Every customer must get the same request and review options.</li>
           <li><strong>Post fake reviews:</strong> write, buy or arrange reviews that do not reflect a real customer&rsquo;s genuine experience.</li>
           <li><strong>Incentivise reviews:</strong> offer discounts, gifts, payments or other rewards in exchange for a review.</li>
         </ul>
@@ -86,12 +88,12 @@ const sections: LegalSection[] = [
   {
     id: "third-party-platforms",
     title: "Third-party platforms",
-    body: <p>Knowtly connects to platforms run by others, including Google, Meta (Facebook and WhatsApp) and Yelp. Their terms and policies apply to your use of them, and you are responsible for following them. These platforms can change, limit or withdraw their APIs at any time, so we cannot guarantee that any integration will stay available or work without interruption. Knowtly is not affiliated with or endorsed by these platforms.</p>,
+    body: <p>Knowtly connects to platforms run by others, including Google and Meta (Facebook and WhatsApp), with US Yelp monitoring and one-tap posting coming soon. Their terms and policies apply to your use of them, and you are responsible for following them. These platforms can change, limit or withdraw their APIs at any time, so we cannot guarantee that any integration will stay available or work without interruption. Knowtly is not affiliated with or endorsed by these platforms.</p>,
   },
   {
     id: "ai-output",
     title: "AI output",
-    body: <p>Reply drafts are written by AI and can be inaccurate, incomplete or inappropriate. Read every draft before you approve it; Knowtly does not post a reply without your approval. Audit results, rankings and sentiment scores are estimates based on data available at the time and can vary. We do not guarantee any particular rating, ranking or number of reviews.</p>,
+    body: <p>Reply drafts are written by AI and can be inaccurate, incomplete or inappropriate. Positive replies post automatically in your approved voice; negative replies wait for your approval. Read drafts that need approval before approving them. Google profile edits and posts also need approval before going live. Audit results and rankings are estimates based on data available at the time and can vary. We do not guarantee any particular rating, ranking or number of reviews.</p>,
   },
   {
     id: "fees",

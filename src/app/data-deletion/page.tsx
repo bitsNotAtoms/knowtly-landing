@@ -68,7 +68,7 @@ const sections: LegalSection[] = [
     body: (
       <ul>
         <li>Your account and profile details.</li>
-        <li>Access tokens for Google, Facebook, WhatsApp and Yelp, which ends every connection.</li>
+        <li>Access tokens for Google, Facebook and WhatsApp, which ends those connections. US Yelp monitoring with one-tap posting is coming soon; any connection data it stores when available will also be deleted.</li>
         <li>Reviews, reply drafts and replies we have stored from connected platforms.</li>
         <li>Facebook Page information, ratings, recommendations and comments, and WhatsApp account details, message templates and message status records.</li>
         <li>Customer contact lists you uploaded and the history of review requests sent to them.</li>
@@ -87,7 +87,7 @@ const sections: LegalSection[] = [
           <li><strong>Records needed for a legal claim or dispute</strong>, until it is resolved.</li>
           <li><strong>A record of your deletion request</strong> (your email address and the dates), so we can show we completed it.</li>
         </ul>
-        <p>Replies already posted to Google, Facebook or Yelp are public on those platforms. Deleting your Knowtly data does not remove them; you can delete them on each platform.</p>
+        <p>Replies already posted to Google or Facebook are public on those platforms. The same will apply to replies you post on Yelp when that feature becomes available. Deleting your Knowtly data does not remove them; you can delete them on each platform.</p>
       </>
     ),
   },

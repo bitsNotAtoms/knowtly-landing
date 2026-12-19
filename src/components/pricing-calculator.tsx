@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { priceForLocations } from "@/content/pricing";
-
-const currency = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+import { formatPrice, priceForLocations } from "@/content/pricing";
+import { useCurrency } from "./currency-provider";
 
 export function PricingCalculator() {
+  const { currency } = useCurrency();
   const [annual, setAnnual] = useState(false);
   const [locations, setLocations] = useState(1);
-  const result = priceForLocations(locations, annual);
+  const result = priceForLocations(locations, annual, currency);
   return <section className="calculator" aria-labelledby="calculator-title">
     <div>
       <p className="eyebrow">Price by location</p>
@@ -21,7 +21,7 @@ export function PricingCalculator() {
       </div>
       <label htmlFor="locations">Locations <input id="locations" min="1" max="10000" type="number" value={locations} onChange={(event) => setLocations(Math.max(1, Number(event.target.value) || 1))} /></label>
     </div>
-    <p className="calculator-total"><strong>{currency.format(annual ? result.yearly! : result.monthlyEquivalent)}</strong>{annual ? " billed yearly" : " per month"}</p>
-    {annual ? <p>{currency.format(result.monthlyEquivalent)} monthly equivalent.</p> : null}
+    <p className="calculator-total" aria-live="polite"><strong>{formatPrice(annual ? result.yearly! : result.monthlyEquivalent, currency)}</strong>{annual ? " billed yearly" : " per month"}</p>
+    {annual && currency === "USD" ? <p>{formatPrice(result.monthlyEquivalent, currency)} monthly equivalent.</p> : null}
   </section>;
 }
