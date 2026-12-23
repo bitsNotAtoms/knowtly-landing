@@ -96,6 +96,14 @@ describe("HttpAuditEngine", () => {
     expect(JSON.parse(init.body)).toEqual({ email: "a@b.co", maps_url: "https://maps.app.goo.gl/x", business_name: "Joe's", niche: "legal", locations: 2, marketing_opt_in: true, ref: "mail-7", ip: "1.2.3.4" });
   });
 
+  it("accepts the service address with or without /audits", async () => {
+    for (const address of ["https://engine.example", "https://engine.example/", "https://engine.example/audits", "https://engine.example/audits/"]) {
+      const fetch = answer(202, {});
+      await new HttpAuditEngine(address, "secret").start(request, null);
+      expect(fetch.mock.calls[0]![0]).toBe("https://engine.example/audits");
+    }
+  });
+
   it("separates the visitor's mistakes from our outages", async () => {
     const engine = new HttpAuditEngine("https://engine.example", "secret");
     answer(422, { error: "Bad link", field: "maps_url" });

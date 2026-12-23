@@ -37,7 +37,7 @@ export class HttpAuditEngine implements AuditEngine {
   async start(request: AuditRequest, ip: string | null): Promise<EngineResult> {
     let response: Response;
     try {
-      response = await fetch(`${this.url.replace(/\/+$/, "")}/audits`, {
+      response = await fetch(`${this.url.trim().replace(/\/+$/, "").replace(/\/audits$/, "")}/audits`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "X-API-Key": this.key },
         body: JSON.stringify({
