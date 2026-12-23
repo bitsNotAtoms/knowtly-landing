@@ -24,7 +24,8 @@ export function teamNotificationText(lead: LeadEmail) {
 }
 
 function confirmationText(lead: LeadEmail) {
-  if (lead.type === "audit_request") return "Thanks for requesting a free Knowtly reputation audit. The Knowtly team will send it within two business days.";
+  // Only sent when the audit service couldn't start; otherwise the report itself is the reply.
+  if (lead.type === "audit_request") return "Thanks for requesting a free Knowtly audit. It is taking longer than usual, so the Knowtly team will email it to you as soon as it is ready. You don't need to do anything.";
   return "Thanks for reaching out to Knowtly. The team will follow up soon.";
 }
 

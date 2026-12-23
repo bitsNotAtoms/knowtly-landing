@@ -8,6 +8,10 @@ Phase 1 marketing site for `www.knowtly.app`. The product app (`app.knowtly.app`
 2. Run `pnpm install`.
 3. Run `pnpm dev`.
 
+The free audit form posts to `/api/audit`, which calls the audit service (`knowtly/business-audit` on Railway) with `AUDIT_API_URL` and `AUDIT_API_KEY`. Neither may start with `NEXT_PUBLIC_`. Without them, local requests go to a fake that only logs. On Vercel, a missing or broken service still saves the lead and tells the team to run the audit by hand.
+
+Outreach links can carry the business, so the visitor only types an email: `/tools/reputation-audit?maps=<encoded Google Maps link>&name=<business>&ref=<message>`.
+
 Useful checks:
 
 ```sh

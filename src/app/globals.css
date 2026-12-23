@@ -199,6 +199,12 @@ h3 { margin-bottom: .45rem; font-size: 1.3rem; font-weight: 650; line-height: 1.
 .lead-form input, .lead-form select, .lead-form textarea { width: 100%; min-height: 3rem; padding: .7rem .75rem; border: 1px solid var(--border); border-radius: 0; background: var(--canvas); color: var(--ink); }
 .lead-form textarea { min-height: 7rem; resize: vertical; }
 .lead-form .button { justify-self: start; margin-top: .4rem; }
+.audit-form label:has(input[name="email"]), .audit-form label:has(input[name="mapsUrl"]), .audit-form .audit-for, .lead-form .check-row { grid-column: 1 / -1; }
+.audit-form small { color: var(--muted); font-weight: 400; line-height: 1.45; }
+.audit-for { margin: 0; padding: .9rem 1rem; background: var(--accent-soft); line-height: 1.5; overflow-wrap: anywhere; }
+.audit-for button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.lead-form .check-row { grid-template-columns: auto 1fr; align-items: start; gap: .7rem; font-weight: 400; line-height: 1.45; }
+.lead-form .check-row input { width: 1.15rem; min-height: 0; height: 1.15rem; margin-top: .12rem; accent-color: var(--accent); }
 .trap { position: absolute; left: -10000px; }
 .field-error, .form-error { color: #b42318; font-size: .84rem; }
 .healthcare-note, .form-success { padding: 1rem; background: var(--accent-soft); color: var(--muted); }

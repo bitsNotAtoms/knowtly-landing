@@ -5,10 +5,10 @@ import type { Currency } from "@/lib/currency";
 const { paid } = pricing;
 
 export const homeFaqs: Faq[] = [
-  { question: "Is Knowtly live today?", answer: "Knowtly is in early access. The team is collecting interest and free-audit requests while the product is prepared for launch." },
+  { question: "Is Knowtly live today?", answer: "Knowtly is in early access. The free audit works today, and you can join early access while the rest of the product is prepared for launch." },
   { question: "What is agentic reputation management?", answer: "AI agents handle repeat work for your reviews and local SEO instead of only showing alerts. They request and reply to reviews, keep your Google profile current, track Maps rank and build a fix plan, with owner approval for negative replies, profile edits and posts." },
   { question: "Do the agents act without my approval?", answer: "The business sets the voice, timing and controls. Positive review replies can post automatically in that approved voice; negative public replies, private complaint responses, Google Business Profile edits and Google posts need the owner's approval before they go live or are sent." },
-  { question: "What does the free audit cover?", answer: "It reviews your public reviews and key Maps listing details, then identifies practical next steps." },
+  { question: "What does the free audit cover?", answer: "It scores your reputation and local SEO out of 100, compares you with three nearby businesses and gives you a ranked fix plan. It uses public information only, so you don't need to connect anything." },
   { question: "Does feedback recovery block public reviews?", answer: "No. Every customer can still leave a public review. Feedback recovery helps you respond to concerns directly." },
 ];
 

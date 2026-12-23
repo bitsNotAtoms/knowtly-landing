@@ -7,13 +7,13 @@ import type { LeadType } from "@/content/types";
 
 export type LeadActionState =
   | { status: "idle" }
-  | { status: "success"; redirectTo?: string }
+  | { status: "success" }
   | { status: "error"; fieldErrors?: Record<string, string[]>; formError?: string };
 
 const optionalUrl = z.union([z.literal(""), z.string().url("Enter a full URL including https://")]).transform((value) => value || null);
 const optionalLocations = z.preprocess((value) => value === "" ? null : value, z.coerce.number().int().min(1).max(10000).nullable());
 const core = z.object({
-  type: z.enum(["waitlist", "audit_request", "contact"]),
+  type: z.enum(["waitlist", "contact"]), // audit requests go through /api/audit (audit-core.ts)
   email: z.string().trim().email("Enter a valid email address"),
   name: z.string().trim().max(120).optional().transform((value) => value || null),
   businessName: z.string().trim().min(2, "Enter your business name").max(160),
@@ -78,7 +78,12 @@ function formDataToObject(formData: FormData) {
   return Object.fromEntries(formData.entries());
 }
 
-function hashIp(ip: string) {
+/** The visitor's address as Vercel reports it. */
+export function clientIp(headers: Pick<Headers, "get">) {
+  return headers.get("x-forwarded-for")?.split(",")[0]?.trim() || headers.get("x-real-ip") || null;
+}
+
+export function hashIp(ip: string) {
   const secret = process.env.RATE_LIMIT_HMAC_SECRET;
   if (!secret) throw new Error("RATE_LIMIT_HMAC_SECRET is not configured.");
   return createHmac("sha256", secret).update(ip).digest("hex");
@@ -114,9 +119,6 @@ export async function submitLeadWithDependencies(
   const parsed = core.safeParse(formDataToObject(formData));
   if (!parsed.success) return { status: "error", fieldErrors: parsed.error.flatten().fieldErrors };
   const input = parsed.data;
-  if (input.type === "audit_request" && !input.mapsUrl) {
-    return { status: "error", fieldErrors: { mapsUrl: ["Enter your Google Maps URL"] } };
-  }
   const now = dependencies.now ?? Date.now();
   if (input.honeypot || now - input.startedAt < 3000) return { status: "success" };
   try {
@@ -130,7 +132,7 @@ export async function submitLeadWithDependencies(
     } catch (error) {
       console.error("Lead stored but email failed", error);
     }
-    return { status: "success", redirectTo: lead.type === "audit_request" ? "/tools/reputation-audit/thanks" : undefined };
+    return { status: "success" };
   } catch (error) {
     console.error("Lead submission failed", error);
     return { status: "error", formError: "We could not save your request. Please try again." };

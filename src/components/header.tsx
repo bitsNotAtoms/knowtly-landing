@@ -12,13 +12,13 @@ export function Header() {
         <div className="nav-links">
           <Link href="/#features">Agents</Link>
           <Link href="/industries">Industries</Link>
-          <Link href="/tools">Free audit</Link>
+          <Link href="/tools/reputation-audit">Free audit</Link>
           <Link href="/pricing">Pricing</Link>
           <Link href="/about">About</Link>
         </div>
         <details className="mobile-menu">
           <summary>Menu</summary>
-          <div><Link href="/#features">Agents</Link><Link href="/industries">Industries</Link><Link href="/tools">Free audit</Link><Link href="/pricing">Pricing</Link><Link href="/about">About</Link></div>
+          <div><Link href="/#features">Agents</Link><Link href="/industries">Industries</Link><Link href="/tools/reputation-audit">Free audit</Link><Link href="/pricing">Pricing</Link><Link href="/about">About</Link></div>
         </details>
         <div className="nav-actions">
           {siteConfig.signupEnabled ? <a className="text-link" href={`${siteConfig.appUrl}/login`}>Log in</a> : null}

@@ -3,7 +3,7 @@
 import { cookies, headers } from "next/headers";
 import { attributionCookieName, decodeAttribution } from "./attribution";
 import { getEmailProvider } from "./email";
-import { getLeadRepository, submitLeadWithDependencies, type LeadActionState } from "./lead-core";
+import { clientIp, getLeadRepository, submitLeadWithDependencies, type LeadActionState } from "./lead-core";
 
 export async function submitLead(previous: LeadActionState, formData: FormData) {
   const requestHeaders = await headers();
@@ -11,6 +11,6 @@ export async function submitLead(previous: LeadActionState, formData: FormData) 
     repository: getLeadRepository(),
     email: getEmailProvider(),
     attribution: decodeAttribution((await cookies()).get(attributionCookieName)?.value),
-    ip: requestHeaders.get("x-forwarded-for")?.split(",")[0]?.trim() || requestHeaders.get("x-real-ip") || "unknown",
+    ip: clientIp(requestHeaders) ?? "unknown",
   });
 }

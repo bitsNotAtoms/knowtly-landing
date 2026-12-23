@@ -60,7 +60,7 @@ describe("submitLeadWithDependencies", () => {
   it("inserts attribution and sends both fake-compatible emails", async () => {
     const deps = dependencies();
     const result = await submitLeadWithDependencies({ status: "idle" }, form(), deps);
-    expect(result).toEqual({ status: "success", redirectTo: undefined });
+    expect(result).toEqual({ status: "success" });
     expect(deps.repository.insert).toHaveBeenCalledWith(expect.objectContaining({ type: "waitlist", business_name: "Northside Auto", utm_source: "search" }) as LeadRecord);
     expect(deps.email.notifyTeam).toHaveBeenCalledOnce();
     expect(deps.email.confirmSubmitter).toHaveBeenCalledOnce();
@@ -72,10 +72,10 @@ describe("submitLeadWithDependencies", () => {
     expect(deps.repository.insert).toHaveBeenCalledWith(expect.objectContaining({ type: "contact", niche: "clinics" }));
   });
 
-  it("requires a Maps URL for audits", async () => {
+  it("leaves audits to /api/audit", async () => {
     const deps = dependencies();
-    const result = await submitLeadWithDependencies({ status: "idle" }, form({ type: "audit_request", locations: "" }), deps);
-    expect(result).toMatchObject({ status: "error", fieldErrors: { mapsUrl: ["Enter your Google Maps URL"] } });
+    expect((await submitLeadWithDependencies({ status: "idle" }, form({ type: "audit_request" }), deps)).status).toBe("error");
+    expect(deps.repository.insert).not.toHaveBeenCalled();
   });
 
   it("keeps a saved lead successful when email delivery fails", async () => {
