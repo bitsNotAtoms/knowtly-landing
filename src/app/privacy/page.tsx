@@ -51,6 +51,9 @@ const sections: LegalSection[] = [
         <p>Names, email addresses and phone numbers that a business gives us so Remy, your Reviews agent, can send review requests by WhatsApp or email, plus the delivery status of those messages and any opt-out requests.</p>
         <h3>Audit data</h3>
         <p>Arya, your Audit agent, collects public Google Business Profile and competitor information, and name, address and phone details from Google, your website, Facebook and Yelp to build a ranked fix plan. Milo, your Local SEO agent, tracks weekly Maps rankings across a map grid (geo-grid) and uses profile and performance data for local SEO. Ranking results can include other businesses in the same searches. Website SEO, AI-search and social profile audits are coming soon.</p>
+        <h3>Free audit on our website</h3>
+        <p>When you ask for a free audit, we collect your email address, the Google Maps link you give us, any business details you add, whether you want tips and news from us, and a reference if you came from a message we sent. To build the report, we collect public information about that business and nearby competitors from Google Maps: listing details, ratings, and recent reviews and whether they were answered. We do not request or store reviewers&rsquo; names, but the text of a review may include personal details its author chose to share. We also check the public website linked from the listing.</p>
+        <p>We may run the same audit on a business&rsquo;s public listing before we contact that business about Knowtly.</p>
         <h3>Webhook settings</h3>
         <p>If you set up a webhook, we store its URL and the events you chose to send.</p>
         <h3>Usage logs</h3>
@@ -75,7 +78,8 @@ const sections: LegalSection[] = [
         <li>To run your account: sign-in, support, service emails and billing.</li>
         <li>To keep the service secure: preventing abuse, rate limiting, and investigating errors.</li>
         <li>To understand how the service is used, using usage logs, so we can improve it.</li>
-        <li>To respond to early-access, audit and contact requests from the marketing site.</li>
+        <li>To respond to early-access, audit and contact requests from the marketing site, including creating your free audit report, emailing it to you and following up on your request.</li>
+        <li>To send you tips on reviews and local SEO and Knowtly news, only if you ticked the box to receive them. You can stop them at any time by emailing <Email />.</li>
         <li>To meet legal obligations, such as tax records.</li>
       </ul>
     ),
@@ -119,6 +123,7 @@ const sections: LegalSection[] = [
       <>
         <p>Remy drafts review replies using third-party AI models, accessed through Vercel AI Gateway. We send the review text and the business details needed to write a relevant reply. Vercel AI Gateway and the model provider it routes the request to process this data under their API terms to generate the draft and return it to us.</p>
         <p>Positive replies post automatically in the business&rsquo;s approved voice. Negative public replies and private complaint responses wait for approval. Public replies never share customer details, admit fault or offer refunds, and legal replies never confirm or imply a client relationship.</p>
+        <p>The free audit on our website may include a sample reply to one public review. To write it, we may send the review text and the business&rsquo;s name, category and phone number directly to Anthropic, which processes them under its API terms. We do not send Anthropic your email address, and we never post the sample reply.</p>
         <p>Coming soon: Milo will check whether ChatGPT, Gemini and Perplexity recommend your business, using details such as its name and category. AI-search audits by Arya are also coming soon.</p>
       </>
     ),
@@ -136,8 +141,11 @@ const sections: LegalSection[] = [
           <li><strong>Cloudflare:</strong> DNS, network and security services.</li>
           <li><strong>Google Workspace:</strong> business email and documents.</li>
           <li><strong>Vercel AI Gateway:</strong> access to the AI models that draft review replies.</li>
+          <li><strong>Anthropic:</strong> writing the sample review reply in free audit reports.</li>
+          <li><strong>Apify:</strong> collecting public Google Maps information for free audits. It receives the Maps link and business location, not your email address.</li>
+          <li><strong>Google PageSpeed Insights:</strong> testing the speed of the audited business&rsquo;s website. It receives the website address.</li>
           <li><strong>Twilio (coming soon, US):</strong> sending SMS review requests when that feature becomes available.</li>
-          <li><strong>Resend:</strong> sending email, including review requests and marketing-site form confirmations.</li>
+          <li><strong>Resend:</strong> sending email, including review requests, marketing-site form confirmations and free audit reports.</li>
           <li><strong>Dodo Payments:</strong> payment processing and billing.</li>
           <li><strong>Google Analytics and PostHog:</strong> analytics on the marketing site only.</li>
         </ul>
@@ -163,6 +171,7 @@ const sections: LegalSection[] = [
       <>
         <p>We keep your data while your account is active. We delete it within 30 days after you close your account or ask us to delete it, unless the law requires us to keep it longer (for example, billing and tax records).</p>
         <p>Businesses can ask us to delete their customers&rsquo; data at any time. Marketing-site enquiries are deleted within 30 days of a request. See the <Link href="/data-deletion">Data Deletion</Link> page for details.</p>
+        <p>For free audits, our audit system deletes the report file and the Google Maps data behind it after about 30 days. We keep your request details, the audit scores and a copy of the report in our support inbox so we can help you with it, until you ask us to delete them. You do not need a Knowtly account to ask: email <Email /> from the address you used for the audit.</p>
       </>
     ),
   },
@@ -183,7 +192,7 @@ const sections: LegalSection[] = [
         <h3>California and other US states</h3>
         <p>You can ask to know what personal information we collect and how we use it, and you can ask us to delete or correct it. We do not sell personal information or share it for cross-context behavioural advertising. We will not treat you differently for using these rights.</p>
         <h3>How to use your rights</h3>
-        <p>Email <Email /> from the email address on your account and tell us what you want us to do. We may need to confirm your identity first. We will respond within the time the applicable law requires.</p>
+        <p>Email <Email /> from the email address on your account, or the one you gave us on our website, and tell us what you want us to do. We may need to confirm your identity first. We will respond within the time the applicable law requires.</p>
         <p>If your data was uploaded by a business that uses Knowtly, contact that business. If you contact us instead, we will pass your request to them.</p>
         <h3>Grievance Officer</h3>
         <p>Grievance Officer, BITSNOTATOMS, at the registered address above. Email: <Email />.</p>
@@ -208,5 +217,5 @@ const sections: LegalSection[] = [
 ];
 
 export default function PrivacyPage() {
-  return <LegalPage title="Privacy Policy" path="/privacy" effective="8 December 2026" updated="8 December 2026" intro={<p>This policy explains what personal data Knowtly collects, how we use it, who we share it with, and the choices and rights you have.</p>} sections={sections} />;
+  return <LegalPage title="Privacy Policy" path="/privacy" effective="24 December 2026" updated="24 December 2026" intro={<p>This policy explains what personal data Knowtly collects, how we use it, who we share it with, and the choices and rights you have.</p>} sections={sections} />;
 }

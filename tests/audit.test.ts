@@ -28,6 +28,12 @@ describe("requestAudit", () => {
     expect(deps.email.confirmSubmitter).not.toHaveBeenCalled();
   });
 
+  it("saves the lead under the report's ID", async () => {
+    const deps = dependencies({ status: "accepted", id: "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f" });
+    await requestAudit(body, deps);
+    expect(deps.repository.insert).toHaveBeenCalledWith(expect.objectContaining({ id: "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f" }));
+  });
+
   it("points at the field that needs fixing", async () => {
     const deps = dependencies();
     expect(await requestAudit({ ...body, email: "nope" }, deps)).toEqual({ status: 422, body: { ok: false, error: "Enter a valid email address", field: "email" } });
@@ -94,6 +100,14 @@ describe("HttpAuditEngine", () => {
     expect(url).toBe("https://engine.example/audits");
     expect(init.headers["X-API-Key"]).toBe("secret");
     expect(JSON.parse(init.body)).toEqual({ email: "a@b.co", maps_url: "https://maps.app.goo.gl/x", business_name: "Joe's", niche: "legal", locations: 2, marketing_opt_in: true, ref: "mail-7", ip: "1.2.3.4" });
+  });
+
+  it("returns the report's ID, and ignores one the database would refuse", async () => {
+    const engine = new HttpAuditEngine("https://engine.example", "secret");
+    answer(202, { id: "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f" });
+    expect(await engine.start(request, null)).toEqual({ status: "accepted", id: "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f" });
+    answer(202, { id: "oops" });
+    expect(await engine.start(request, null)).toEqual({ status: "accepted" });
   });
 
   it("accepts the service address with or without /audits", async () => {

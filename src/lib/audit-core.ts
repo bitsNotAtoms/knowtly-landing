@@ -22,7 +22,7 @@ const auditRequest = z.object({
 export type AuditRequest = z.infer<typeof auditRequest>;
 
 export type EngineResult =
-  | { status: "accepted" }
+  | { status: "accepted"; id?: string }
   | { status: "refused"; error: string; field: AuditField | null }
   | { status: "unavailable"; reason: string };
 
@@ -56,7 +56,10 @@ export class HttpAuditEngine implements AuditEngine {
     } catch (error) {
       return { status: "unavailable", reason: error instanceof Error ? error.message : "network error" };
     }
-    if (response.ok) return { status: "accepted" };
+    if (response.ok) {
+      const body = await response.json().catch(() => null) as { id?: unknown } | null;
+      return typeof body?.id === "string" && /^[0-9a-f-]{32,36}$/.test(body.id) ? { status: "accepted", id: body.id } : { status: "accepted" };
+    }
     // The service writes these messages for the visitor. Any other status is our problem, not theirs.
     if ([422, 429, 503].includes(response.status)) {
       const body = await response.json().catch(() => null) as { error?: unknown; field?: unknown } | null;
@@ -83,13 +86,14 @@ export function getAuditEngine(env: Record<string, string | undefined> = process
   return env.VERCEL_ENV ? new MissingAuditEngine() : new FakeAuditEngine();
 }
 
-function toLeadRecord(request: AuditRequest, attribution: Attribution, problem: string | null): LeadRecord {
+function toLeadRecord(request: AuditRequest, attribution: Attribution, problem: string | null, id?: string): LeadRecord {
   const notes = [
     problem ? `Audit NOT started (${problem}). Run it by hand.` : null,
     `Marketing opt-in: ${request.marketingOptIn ? "yes" : "no"}`,
     request.ref ? `Outreach ref: ${request.ref}` : null,
   ];
   return {
+    ...(id ? { id } : {}),
     type: "audit_request",
     name: null,
     email: request.email,
@@ -135,7 +139,7 @@ export async function requestAudit(
 
   const problem = result.status === "unavailable" ? result.reason : null;
   if (problem) console.error("Audit not started:", problem);
-  const lead = toLeadRecord(request, dependencies.attribution ?? {}, problem);
+  const lead = toLeadRecord(request, dependencies.attribution ?? {}, problem, result.status === "accepted" ? result.id : undefined);
   // Independent of each other: either one is enough for the team to follow up.
   const [saved, told] = await Promise.allSettled([dependencies.repository.insert(lead), dependencies.email.notifyTeam(lead)]);
   if (saved.status === "rejected") console.error("Audit lead not saved", saved.reason);

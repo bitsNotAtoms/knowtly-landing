@@ -27,6 +27,8 @@ const core = z.object({
 });
 
 export type LeadRecord = {
+  /** Set for audits: the audit service's ID, so a lead and its report share one. Otherwise the database makes one. */
+  id?: string;
   type: LeadType;
   name: string | null;
   email: string;
@@ -57,7 +59,9 @@ export class SupabaseLeadRepository implements LeadRepository {
     return data === true;
   }
   async insert(lead: LeadRecord) {
-    const { error } = await getServiceClient().from("marketing_leads").insert(lead);
+    const table = getServiceClient().from("marketing_leads");
+    // A double click gets the same audit ID back, and is the same lead.
+    const { error } = lead.id ? await table.upsert(lead, { onConflict: "id", ignoreDuplicates: true }) : await table.insert(lead);
     if (error) throw error;
   }
 }

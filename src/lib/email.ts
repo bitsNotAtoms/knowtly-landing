@@ -15,7 +15,7 @@ const label = (type: LeadEmail["type"]) => type.replace("_", " ");
 
 export function teamNotificationText(lead: LeadEmail) {
   const rows: Array<[string, string | number | null]> = [
-    ["Type", label(lead.type)], ["Name", lead.name], ["Email", lead.email], ["Business", lead.business_name], ["Niche", lead.niche],
+    ["Type", label(lead.type)], ["Report ID", lead.id ?? null], ["Name", lead.name], ["Email", lead.email], ["Business", lead.business_name], ["Niche", lead.niche],
     ["Locations", lead.locations], ["Google Maps URL", lead.maps_url], ["Website", lead.website], ["Message", lead.message],
     ["UTM source", lead.utm_source], ["UTM medium", lead.utm_medium], ["UTM campaign", lead.utm_campaign], ["UTM term", lead.utm_term], ["UTM content", lead.utm_content],
     ["Landing path", lead.landing_path], ["Referrer", lead.referrer],
